@@ -28,7 +28,9 @@
         ? \Illuminate\Support\Facades\Storage::disk('public')->url($department->image_path)
         : null;
     $imageUrl = $approvedImageUrl ?? ($stockImage ? asset('images/departments/'.$stockImage['file']) : null);
-    $isIllustrative = $approvedImageUrl === null && $stockImage !== null;
+    $imageAlt = $approvedImageUrl
+        ? $department->name.' department image'
+        : ($stockImage['alt'] ?? $department->name.' department');
 @endphp
 
 @if($imageUrl)
@@ -36,21 +38,17 @@
         <img
             class="department-photo__image"
             src="{{ $imageUrl }}"
-            alt="{{ $isIllustrative ? 'Illustrative stock photograph for '.$department->name.': '.$stockImage['alt'].'. Not a WAKS SOLAR company asset.' : $department->name.' department image' }}"
+            alt="{{ $imageAlt }}"
             loading="{{ $priority ? 'eager' : 'lazy' }}"
             decoding="async"
             @if($priority) fetchpriority="high" @endif
         >
-        <figcaption class="department-photo__caption">
-            {{ $isIllustrative ? 'Illustrative stock photograph · not a company asset' : 'Approved department image' }}
-        </figcaption>
     </figure>
 @else
     <div {{ $attributes->merge(['class' => 'department-placeholder']) }}
         role="img"
-        aria-label="Official image for {{ $department->name }} has not been approved">
+        aria-label="Department profile for {{ $department->name }}">
         <span class="text-xs font-bold uppercase tracking-[0.24em] text-champagne">WAKS SOLAR</span>
-        <span class="mt-4 font-display text-2xl text-ivory">Department profile</span>
-        <span class="mt-2 text-xs text-[#CBC7BE]">Official image awaiting approval</span>
+        <span class="mt-4 font-display text-2xl text-ivory">{{ $department->name }}</span>
     </div>
 @endif

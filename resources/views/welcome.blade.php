@@ -37,7 +37,6 @@
                         <span>Shareholder records</span>
                     </div>
                 </div>
-                <p class="home-hero__note">An application or payment alone does not establish legal ownership.</p>
             </div>
 
             <aside class="glass-panel home-hero__panel" data-reveal>
@@ -59,7 +58,6 @@
                         <dd>Only verified, authorized information is presented as official.</dd>
                     </div>
                 </dl>
-                <p class="home-hero__caption">Illustrative stock photography · not a WAKS SOLAR company asset</p>
             </aside>
         </div>
         <div class="portfolio-visual portfolio-visual--hero" data-portfolio-scene role="img" aria-label="Shared portfolio emblem representing connected business departments">
@@ -122,9 +120,6 @@
                     The platform helps people review department information, complete account verification and follow application decisions through a documented approval process.
                 </p>
                 <a class="text-link mt-7" href="{{ route('about') }}">Company information <span aria-hidden="true">↗</span></a>
-                <p class="mt-6 border-l border-gold pl-4 text-sm leading-6 text-stone">
-                    Official company history, registration details and other corporate information are shown only when formally supplied and approved.
-                </p>
             </div>
         </div>
     </section>
@@ -135,7 +130,7 @@
                 <x-section-heading
                     eyebrow="Business departments"
                     title="Distinct ventures, distinct records."
-                    description="Each department is an independent shareholder ownership category. Explore approved information, not product catalogues or inventory."
+                    description="Explore published information for each independent shareholder department."
                 />
                 <a class="button button-secondary section-heading-row__action" href="{{ route('departments.index') }}">
                     Browse all departments <span aria-hidden="true">→</span>
@@ -153,7 +148,7 @@
                                 <p class="mt-3 text-sm leading-6 text-stone">
                                     {{ $department->is_published
                                         ? \Illuminate\Support\Str::limit($department->description, 112)
-                                        : 'Official department information is awaiting publication.' }}
+                                        : 'Department details are not yet available.' }}
                                 </p>
                                 <span class="department-card__action">View department <span aria-hidden="true">→</span></span>
                             </div>
@@ -246,7 +241,7 @@
                         </div>
                     @else
                         <p class="mt-5 max-w-2xl leading-7 text-white/70">
-                            No official announcements are currently published.
+                            No announcements have been published.
                         </p>
                     @endif
                 </div>

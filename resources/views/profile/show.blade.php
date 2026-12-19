@@ -29,7 +29,7 @@
                         </div>
                     </div>
                     <dl class="mt-6 divide-y divide-warm-border text-sm">
-                        <div class="flex justify-between gap-4 py-3"><dt class="text-stone">Email verification</dt><dd class="font-semibold">{{ !config('auth.email_verification_required') ? 'Disabled for preview' : ($profile->user->hasVerifiedEmail() ? 'Verified' : 'Pending') }}</dd></div>
+                        <div class="flex justify-between gap-4 py-3"><dt class="text-stone">Email verification</dt><dd class="font-semibold">{{ !config('auth.email_verification_required') ? 'Not required' : ($profile->user->hasVerifiedEmail() ? 'Verified' : 'Pending') }}</dd></div>
                         <div class="flex justify-between gap-4 py-3"><dt class="text-stone">Phone verification</dt><dd class="font-semibold">{{ $profile->phone_verified_at ? 'Verified' : 'Pending' }}</dd></div>
                         <div class="flex justify-between gap-4 py-3"><dt class="text-stone">Identity review</dt><dd class="font-semibold">{{ str_replace('_', ' ', $identityStatus) }}</dd></div>
                         <div class="flex justify-between gap-4 py-3"><dt class="text-stone">Face verification</dt><dd class="font-semibold">{{ str_replace('_', ' ', $faceVerificationStatus) }}</dd></div>

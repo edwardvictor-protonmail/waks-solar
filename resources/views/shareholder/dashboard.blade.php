@@ -50,7 +50,7 @@
         <x-card>
             <p class="text-sm font-semibold text-stone">Account verification</p>
             <p class="mt-3 font-display text-2xl capitalize">{{ str_replace('_', ' ', $profile->status) }}</p>
-            <p class="mt-2 text-xs leading-5 text-stone">Identity: {{ str_replace('_', ' ', $identityStatus) }} · face: {{ str_replace('_', ' ', $faceVerificationStatus) }} · email {{ !config('auth.email_verification_required') ? 'disabled for preview' : ($profile->user->hasVerifiedEmail() ? 'verified' : 'pending') }} · phone {{ $profile->phone_verified_at ? 'verified' : 'pending' }}</p>
+            <p class="mt-2 text-xs leading-5 text-stone">Identity: {{ str_replace('_', ' ', $identityStatus) }} · face: {{ str_replace('_', ' ', $faceVerificationStatus) }} · email {{ !config('auth.email_verification_required') ? 'not required' : ($profile->user->hasVerifiedEmail() ? 'verified' : 'pending') }} · phone {{ $profile->phone_verified_at ? 'verified' : 'pending' }}</p>
             <a class="mt-2 inline-flex text-sm font-semibold text-[#806840] underline underline-offset-4" href="{{ route('profile.identity') }}">View verification details</a>
         </x-card>
     </div>

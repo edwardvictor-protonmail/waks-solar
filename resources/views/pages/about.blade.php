@@ -11,7 +11,7 @@
     <div class="container-wide max-w-3xl">
         <x-card>
             <p class="leading-8 text-stone">WAKS SOLAR is a shareholder management platform for independent business departments.</p>
-            <x-alert title="Official company details pending" class="mt-6">Approved company history, registration details, address, directors and licenses have not been supplied and are intentionally not displayed.</x-alert>
+            <x-alert title="Company profile" class="mt-6">Company history, registration details, address, directors and licenses will be published after verification and approval.</x-alert>
         </x-card>
     </div>
 </section>

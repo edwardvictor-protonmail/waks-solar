@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', $department->name.' | WAKS SOLAR')
-@section('description', $department->is_published ? $department->description : 'Official department information is awaiting publication.')
+@section('description', $department->is_published ? $department->description : 'Department details are not yet available.')
 
 @section('content')
 <section class="department-page-intro section-space">
@@ -38,8 +38,8 @@
                     <p class="mt-5 whitespace-pre-line leading-7 text-stone">{{ $department->description }}</p>
                 @else
                     <x-empty-state
-                        title="Information awaiting publication"
-                        text="Official details for this department have not been published yet."
+                        title="Department details are not available yet"
+                        text="Published information for this department will appear here."
                         class="mt-5"
                     />
                 @endif
@@ -100,7 +100,7 @@
                         <div class="py-5 text-sm text-stone">Company-configured levels will appear here when available.</div>
                     @endforelse
                 </div>
-                <p class="mt-5 text-xs leading-5 text-stone">Contribution amounts are not ownership percentages or units. Ownership is recorded only after the separate approval process.</p>
+                <p class="mt-5 text-xs leading-5 text-stone">Contribution levels do not represent ownership. Ownership is confirmed only after formal approval.</p>
             </x-card>
 
             <x-card class="glass-panel glass-panel--light public-info-card" data-reveal>
@@ -170,7 +170,7 @@
                     <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#806840]">Published department target</p>
                     <h2 class="mt-3 font-display text-2xl">Funding target</h2>
                     <p class="mt-4 text-2xl font-bold text-ink"><x-money :amount-kobo="$fundingTargetKobo" /></p>
-                    <p class="mt-2 text-xs leading-5 text-stone">This target was supplied by an administrator and published with the department. No funding progress is calculated or implied.</p>
+                    <p class="mt-2 text-xs leading-5 text-stone">Funding progress is shown only when supported by verified, approved contribution records.</p>
                 </x-card>
             @endif
 

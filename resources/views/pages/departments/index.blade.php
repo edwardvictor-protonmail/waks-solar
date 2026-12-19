@@ -14,9 +14,6 @@
                 <p class="mt-6 max-w-2xl text-lg leading-8 text-stone">
                     Each department is a separate ownership category, with its own information and review process.
                 </p>
-                <p class="mt-4 max-w-2xl text-sm leading-6 text-stone">
-                    Photographs are illustrative stock imagery unless a department has an approved company image. No products or inventory are represented.
-                </p>
             </div>
             <aside class="glass-panel glass-panel--light directory-note" data-reveal>
                 <p class="eyebrow">A clear distinction</p>
@@ -59,7 +56,6 @@
             <p class="text-sm text-stone" role="status">
                 {{ $departments->count() }} {{ \Illuminate\Support\Str::plural('department', $departments->count()) }} found.
             </p>
-            <p class="text-xs uppercase tracking-[0.14em] text-stone">Independent categories · official records only</p>
         </div>
 
         <div class="department-grid">
@@ -79,7 +75,7 @@
                                 {{ \Illuminate\Support\Str::limit(
                                     $department->is_published
                                         ? $department->description
-                                        : 'Official department information is awaiting publication.',
+                                        : 'Department details are not yet available.',
                                     140,
                                 ) }}
                             </p>

@@ -67,6 +67,28 @@ class ExampleTest extends TestCase
             ->assertSee('name="identifier"', false);
     }
 
+    public function test_public_pages_keep_ownership_disclosure_without_repetitive_photo_captions(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Illustrative stock photography')
+            ->assertDontSee('An application or payment alone does not establish legal ownership.')
+            ->assertSee('Payment reconciliation and ownership approval remain separate decisions.');
+
+        $this->get('/departments')
+            ->assertOk()
+            ->assertDontSee('not a company asset')
+            ->assertDontSee('official records only');
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertDontSee('Illustrative stock photography');
+
+        $this->get('/how-shareholding-works')
+            ->assertOk()
+            ->assertSee('Registration, application submission or payment does not by itself prove ownership.');
+    }
+
     public function test_homepage_uses_active_department_count_and_approved_announcements(): void
     {
         Department::create([

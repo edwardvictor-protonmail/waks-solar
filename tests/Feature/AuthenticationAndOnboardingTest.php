@@ -68,7 +68,7 @@ class AuthenticationAndOnboardingTest extends TestCase
         $this->assertTrue($user->hasVerifiedEmail());
 
         $this->get(route('shareholder.dashboard'))->assertOk();
-        $this->get(route('profile.show'))->assertOk()->assertSee('Disabled for preview');
+        $this->get(route('profile.show'))->assertOk()->assertSee('Not required');
     }
 
     public function test_registration_validation_rejects_duplicate_email_and_phone(): void
