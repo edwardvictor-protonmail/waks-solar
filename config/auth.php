@@ -8,11 +8,11 @@ return [
     | Email Verification Requirement
     |--------------------------------------------------------------------------
     |
-    | Set EMAIL_VERIFICATION_REQUIRED=false only for a local preview
-    | environment. Production deployments should keep this enabled.
+    | Set EMAIL_VERIFICATION_REQUIRED=true to require verified email
+    | addresses. This defaults to false for the temporary preview mode.
     |
     */
-    'email_verification_required' => env('EMAIL_VERIFICATION_REQUIRED', true),
+    'email_verification_required' => env('EMAIL_VERIFICATION_REQUIRED', false),
 
     /*
     |--------------------------------------------------------------------------

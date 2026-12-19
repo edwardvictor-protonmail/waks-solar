@@ -18,3 +18,5 @@ Keep the web process start command separate; do not run migrations once per web 
 `composer.json` includes `migrate --force` in its explicit `composer run setup` helper. Do not configure both that helper and a separate release migration command to run migrations in the same deployment. Normal `composer install` does not invoke the `setup` script.
 
 The application uses MySQL via `DB_CONNECTION=mysql`; keep EthioDeploy's `DB_*` values pointed at the intended production MySQL database. The test suite also checks the repair migration against an isolated in-memory SQLite connection; this does not change the application's database configuration.
+
+Email verification is temporarily disabled by default for preview deployments. Set `EMAIL_VERIFICATION_REQUIRED=false` in EthioDeploy's application environment while this preview is active. To restore verification later, set it to `true`. An explicitly configured EthioDeploy value overrides the code default.
